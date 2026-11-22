@@ -14,13 +14,23 @@
 <body>
 
     <!-- Три вкладки навигации -->
-    <div class="nav-tabs">
-        <button type="button" class="tab-button active" onclick="switchPage('labelPage', this)">Label</button>
-        <button type="button" class="tab-button" onclick="switchPage('hpbPage', this)">HPB Housing</button>
-        <button type="button" class="tab-button" onclick="switchPage('impbPage', this)">IMPB</button>
-        <button type="button" class="tab-button" onclick="switchPage('tablePage', this)">Reference</button>
-        <button type="button" class="tab-button" onclick="switchPage('fracPage', this)">Inch→mm</button>
-    </div>
+    <header class="top-nav">
+        <div class="top-bar">
+            <button type="button" id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navMenu" onclick="toggleMenu()">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <span id="topTitle" class="top-title">Label</span>
+        </div>
+        <nav id="navMenu" class="nav-menu" hidden>
+            <button type="button" class="tab-button active" onclick="switchPage('labelPage', this)">Label</button>
+            <button type="button" class="tab-button" onclick="switchPage('hpbPage', this)">HPB Housing</button>
+            <button type="button" class="tab-button" onclick="switchPage('impbPage', this)">IMPB</button>
+            <button type="button" class="tab-button" onclick="switchPage('blueprintsPage', this)">Blueprints</button>
+            <button type="button" class="tab-button" onclick="switchPage('tablePage', this)">Reference</button>
+            <button type="button" class="tab-button" onclick="switchPage('fracPage', this)">Inch→mm</button>
+        </nav>
+    </header>
+    <div id="navBackdrop" class="nav-backdrop" hidden onclick="closeMenu()"></div>
 
     <!-- Вкладка 1: HPB Label (интерактивная этикетка) -->
     <div id="labelPage" class="page-content active">
@@ -192,6 +202,14 @@
         </div>
     </div>
 
+    <!-- Вкладка: Blueprints (схемы и пояснения) -->
+    <div id="blueprintsPage" class="page-content">
+        <div class="container" style="max-width: 900px;">
+            <h2>Blueprints</h2>
+            <div id="blueprintList"></div>
+        </div>
+    </div>
+
     <!-- Вкладка 3: Reference Table & Technical Notes -->
     <div id="tablePage" class="page-content">
         <div class="container">
@@ -294,6 +312,16 @@
         </div>
     </div>
     <div id="appVersion" class="app-version">Version: …</div>
+
+    <div id="layoutViewer" class="layout-viewer" hidden>
+        <div class="layout-viewer-bar">
+            <span id="layoutViewerTitle">Electrical layout</span>
+            <button type="button" aria-label="Close" onclick="closeLayoutViewer()">×</button>
+        </div>
+        <div class="layout-viewer-scroll">
+            <img id="layoutViewerImg" src="electrical-layout.svg" alt="Electrical layout">
+        </div>
+    </div>
 
     <div id="eggOverlay" class="egg-overlay" hidden>
         <img id="eggImg" class="egg-img" alt="" width="374" height="211">

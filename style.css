@@ -317,7 +317,7 @@ input {
 }
 /* ---------- Мобильная адаптация ---------- */
 body { padding-bottom: env(safe-area-inset-bottom, 0); }
-.nav-tabs { padding-top: env(safe-area-inset-top, 0); }
+.top-nav { padding-top: env(safe-area-inset-top, 0); }
 .tab-button, .history-item, .search-clear-btn { touch-action: manipulation; }
 .search-clear-btn { width: 44px; height: 44px; right: 0; }
 input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid #007bff; outline-offset: 2px; }
@@ -573,3 +573,82 @@ body.pulling { will-change: transform; }
 .frac-btns button:active { background: #e9ecef; }
 .frac-btns .frac-save { background: #007bff; border-color: #007bff; color: #fff; }
 .frac-btns .frac-save:active { background: #0069d9; }
+
+
+/* ---------- Electrical layout ---------- */
+.layout-thumb {
+    display: block; width: 100%; padding: 8px; margin: 0;
+    background: #fff; border: 1px solid #dee2e6; border-radius: 6px;
+    cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+}
+.layout-thumb img { display: block; width: 100%; height: auto; }
+.layout-hint { margin-top: 8px; font-size: 0.85em; color: #6c757d; text-align: center; }
+
+.layout-viewer {
+    position: fixed; inset: 0; z-index: 10000;
+    display: flex; flex-direction: column; background: #fff;
+}
+.layout-viewer[hidden] { display: none; }
+.layout-viewer-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    background: #f8f9fa; border-bottom: 1px solid #dee2e6; font-weight: bold;
+}
+.layout-viewer-bar button {
+    width: 44px; height: 44px; font-size: 1.8em; line-height: 1;
+    background: none; border: none; color: #495057; cursor: pointer;
+}
+.layout-viewer-scroll {
+    flex: 1; overflow: auto; -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y pinch-zoom; display: flex; align-items: center;
+}
+.layout-viewer-scroll img { flex: none; height: 62vh; width: auto; max-width: none; }
+@media (min-width: 900px) {
+    .layout-viewer-scroll img { height: auto; width: 100%; }
+}
+
+.bp-card { margin-bottom: 20px; }
+.bp-notes { margin-top: 16px; }
+.bp-notes h3 { margin: 0 0 8px; font-size: 1em; color: #343a40; }
+.bp-notes ul, .bp-notes ol { margin: 0 0 14px; padding-left: 22px; line-height: 1.5; }
+.bp-notes li { margin-bottom: 4px; }
+
+
+/* ---------- Верхняя панель с гамбургер-меню ---------- */
+.top-nav {
+    position: sticky; top: 0; z-index: 1000;
+    background-color: #007bff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.top-bar { display: flex; align-items: center; min-height: 52px; }
+.menu-btn {
+    width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+    background: none; border: none; color: #fff; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.menu-btn:active { background: rgba(255,255,255,0.15); }
+.top-title { color: #fff; font-size: 1.15em; font-weight: bold; }
+.nav-menu {
+    position: absolute; top: 100%; left: 0; z-index: 1001;
+    display: flex; flex-direction: column;
+    width: min(280px, 82vw); background: #fff;
+    border-radius: 0 0 10px 0; box-shadow: 0 8px 20px rgba(0,0,0,0.25); overflow: hidden;
+}
+.nav-menu[hidden] { display: none; }
+.nav-menu .tab-button {
+    flex: none; min-width: 0; width: 100%; padding: 16px 20px; text-align: left;
+    color: #343a40; font-size: 1.05em; border: none; border-left: 4px solid transparent;
+    border-bottom: 1px solid #f1f3f5; background: none; border-radius: 0;
+}
+.nav-menu .tab-button:last-child { border-bottom: none; }
+.nav-menu .tab-button.active { color: #007bff; background: #e7f1ff; border-left-color: #007bff; border-bottom-color: #f1f3f5; }
+.nav-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.25); }
+.nav-backdrop[hidden] { display: none; }
+
+.bp-tabs { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.bp-tab {
+    flex: 1 0 auto; min-height: 44px; padding: 10px 16px;
+    background: #f8f9fa; color: #495057; border: 1px solid #ced4da; border-radius: 6px;
+    font-size: 1em; font-weight: bold; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.bp-tab.active { background: #007bff; border-color: #007bff; color: #fff; }

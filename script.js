@@ -54,6 +54,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+function toggleMenu(force) {
+    const menu = document.getElementById('navMenu');
+    const back = document.getElementById('navBackdrop');
+    const btn = document.getElementById('menuBtn');
+    if (!menu) return;
+    const open = typeof force === 'boolean' ? force : menu.hidden;
+    menu.hidden = !open;
+    if (back) back.hidden = !open;
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+}
+function closeMenu() { toggleMenu(false); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
 function switchPage(pageId, buttonElement) {
     document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
@@ -62,8 +75,10 @@ function switchPage(pageId, buttonElement) {
     if(targetPage) targetPage.classList.add('active');
     if(buttonElement) {
         buttonElement.classList.add('active');
-        buttonElement.scrollIntoView({ inline: 'center', block: 'nearest' });
+        const title = document.getElementById('topTitle');
+        if (title) title.textContent = buttonElement.textContent.trim();
     }
+    closeMenu();
     try { localStorage.setItem('lastPage', pageId); } catch(e) {}
 }
 
@@ -674,3 +689,126 @@ document.addEventListener('DOMContentLoaded', showTpConfiguration);
         setTimeout(() => { busy = false; savedY = 0; }, 1900);
     }, true);
 })();
+
+
+// ---------- Electrical layout: просмотр схемы на весь экран ----------
+function openLayoutViewer(src, title) {
+    const v = document.getElementById('layoutViewer');
+    if (!v) return;
+    const img = document.getElementById('layoutViewerImg');
+    const ttl = document.getElementById('layoutViewerTitle');
+    if (img && src) img.src = src;
+    if (ttl && title) ttl.textContent = title;
+    v.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const sc = v.querySelector('.layout-viewer-scroll');
+    if (sc) { sc.scrollLeft = 0; sc.scrollTop = 0; }
+}
+function closeLayoutViewer() {
+    const v = document.getElementById('layoutViewer');
+    if (!v) return;
+    v.hidden = true;
+    document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLayoutViewer();
+});
+
+
+// ---------- Blueprints: схемы + пояснения (как и чем делать) ----------
+// Чтобы добавить схему или текст - правьте только этот список.
+// tools - список инструментов/материалов, steps - порядок действий (оба необязательны).
+const BLUEPRINTS = [
+    {
+        title: 'Electrical layout',
+        src: 'electrical-layout.svg',
+        tools: [],
+        steps: []
+    },
+    {
+        title: 'UPS',
+        src: 'ups.svg',
+        tools: [],
+        steps: []
+    }
+];
+
+let activeBlueprint = 0;
+
+function selectBlueprint(i) {
+    activeBlueprint = i;
+    try { localStorage.setItem('lastBlueprint', String(i)); } catch (e) {}
+    renderBlueprints();
+}
+
+function renderBlueprints() {
+    const root = document.getElementById('blueprintList');
+    if (!root) return;
+    root.innerHTML = '';
+    if (!BLUEPRINTS.length) return;
+    if (activeBlueprint < 0 || activeBlueprint >= BLUEPRINTS.length) activeBlueprint = 0;
+
+    // Вкладки-кнопки с названиями схем
+    const tabs = document.createElement('div');
+    tabs.className = 'bp-tabs';
+    tabs.setAttribute('role', 'tablist');
+    BLUEPRINTS.forEach((bp, i) => {
+        const t = document.createElement('button');
+        t.type = 'button';
+        t.className = 'bp-tab' + (i === activeBlueprint ? ' active' : '');
+        t.setAttribute('role', 'tab');
+        t.setAttribute('aria-selected', String(i === activeBlueprint));
+        t.textContent = bp.title;
+        t.onclick = () => selectBlueprint(i);
+        tabs.appendChild(t);
+    });
+    root.appendChild(tabs);
+
+    // Выбранная схема
+    const bp = BLUEPRINTS[activeBlueprint];
+    const card = document.createElement('div');
+    card.className = 'section-box bp-card';
+
+    const title = document.createElement('div');
+    title.className = 'section-title';
+    title.textContent = bp.title;
+    card.appendChild(title);
+
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'layout-thumb';
+    thumb.setAttribute('aria-label', 'Open ' + bp.title + ' full screen');
+    thumb.onclick = () => openLayoutViewer(bp.src, bp.title);
+    const img = document.createElement('img');
+    img.src = bp.src;
+    img.alt = bp.title;
+    thumb.appendChild(img);
+    card.appendChild(thumb);
+
+    const hint = document.createElement('div');
+    hint.className = 'layout-hint';
+    hint.textContent = 'Tap to enlarge';
+    card.appendChild(hint);
+
+    const addList = (box, heading, items, tag) => {
+        if (!items || !items.length) return;
+        const h3 = document.createElement('h3');
+        h3.textContent = heading;
+        box.appendChild(h3);
+        const list = document.createElement(tag);
+        items.forEach(t => { const li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
+        box.appendChild(list);
+    };
+    if ((bp.tools && bp.tools.length) || (bp.steps && bp.steps.length)) {
+        const notes = document.createElement('div');
+        notes.className = 'bp-notes';
+        addList(notes, 'Tools & materials', bp.tools, 'ul');
+        addList(notes, 'How to do it', bp.steps, 'ol');
+        card.appendChild(notes);
+    }
+    root.appendChild(card);
+}
+document.addEventListener('DOMContentLoaded', () => {
+    try { activeBlueprint = parseInt(localStorage.getItem('lastBlueprint'), 10) || 0; } catch (e) { activeBlueprint = 0; }
+    renderBlueprints();
+});
