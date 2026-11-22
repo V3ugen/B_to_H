@@ -96,10 +96,12 @@ function sanitizeAndCalculate(inputElement, calculationFunction) {
 let directTimer = null;
 let reverseTimer = null;
 let complexTimer = null;
+let fracTimer = null;
 
 const KEY_DIRECT = 'hpbHousingHistory';
 const KEY_REVERSE = 'barsReverseHistory';
 const KEY_COMPLEX = 'impbComplexHistory';
+const KEY_FRAC = 'inchFracHistory';
 
 // 1. HPB HOUSING
 function calculateDirect() {
@@ -151,6 +153,66 @@ function calculateComplex() {
     }
 }
 
+// 1a. INCH FRACTIONS TO MILLIMETERS (11 9/16 -> mm)
+function parseInchFraction(raw) {
+    const str = raw.trim().replace(/\s+/g, ' ');
+    if (!str) return NaN;
+    if (str.includes('/')) {
+        const parts = str.split(' ');
+        if (parts.length > 2) return NaN;
+        const fr = parts[parts.length - 1].split('/');
+        if (fr.length !== 2 || fr[0] === '' || fr[1] === '') return NaN;
+        const num = parseFloat(fr[0]);
+        const den = parseFloat(fr[1]);
+        if (!isFinite(num) || !isFinite(den) || den === 0) return NaN;
+        const whole = parts.length === 2 ? parseFloat(parts[0]) : 0;
+        if (!isFinite(whole)) return NaN;
+        return whole + num / den;
+    }
+    if (str.includes(' ')) return NaN;
+    const v = parseFloat(str);
+    return isFinite(v) ? v : NaN;
+}
+
+function sanitizeAndCalculateFrac(inputElement) {
+    const value = inputElement.value.replace(/,/g, '.').replace(/[^0-9./\s]/g, '');
+    if (inputElement.value !== value) inputElement.value = value;
+    calculateFrac();
+}
+
+function addFracChar(ch) {
+    const el = document.getElementById('fracInput');
+    if (!el) return;
+    if (ch === ' ' && (el.value === '' || el.value.endsWith(' '))) { el.focus(); return; }
+    el.value += ch;
+    el.focus();
+    calculateFrac();
+}
+
+function calculateFrac() {
+    const el = document.getElementById('fracInput');
+    const display = document.getElementById('fracDisplay');
+    if (!el || !display) return;
+    const raw = el.value.trim().replace(/\s+/g, ' ');
+    clearTimeout(fracTimer);
+    if (raw === '') { display.textContent = 'Waiting for input...'; return; }
+    const inches = parseInchFraction(raw);
+    if (isNaN(inches) || inches <= 0) { display.textContent = 'Waiting for input...'; return; }
+    const mm = Number((inches * 25.4).toFixed(1));
+    display.textContent = 'Millimeters: ' + mm;
+    fracTimer = setTimeout(() => commitHistory(KEY_FRAC, raw, mm, renderFracHistory), 1500);
+}
+
+function saveFrac() {
+    const el = document.getElementById('fracInput');
+    if (!el) return;
+    const raw = el.value.trim().replace(/\s+/g, ' ');
+    const inches = parseInchFraction(raw);
+    if (isNaN(inches) || inches <= 0) return;
+    clearTimeout(fracTimer);
+    commitHistory(KEY_FRAC, raw, Number((inches * 25.4).toFixed(1)), renderFracHistory);
+}
+
 function getHistory(key) {
     try { const data = JSON.parse(localStorage.getItem(key)); return Array.isArray(data) ? data.slice(0, 4) : []; }
     catch(e) { return []; }
@@ -168,6 +230,7 @@ function commitHistory(key, inputVal, resultVal, renderFunc) {
 function renderDirectHistory() { buildHistoryUI('directHistory', KEY_DIRECT, 'hpb'); }
 function renderReverseHistory() { buildHistoryUI('reverseHistory', KEY_REVERSE, 'bars'); }
 function renderComplexHistory() { buildHistoryUI('complexHistory', KEY_COMPLEX, 'impb'); }
+function renderFracHistory() { buildHistoryUI('fracHistory', KEY_FRAC, 'frac'); }
 
 function buildHistoryUI(boxId, storageKey, type) {
     const box = document.getElementById(boxId);
@@ -193,6 +256,9 @@ function buildHistoryUI(boxId, storageKey, type) {
         } else if (type === 'bars') {
             b.textContent = h.input + ' mm  →  ' + h.result + ' in';
             b.onclick = () => { document.getElementById('reverseInput').value = h.input; calculateReverse(); };
+        } else if (type === 'frac') {
+            b.textContent = h.input + ' in  →  ' + h.result + ' mm';
+            b.onclick = () => { document.getElementById('fracInput').value = h.input; calculateFrac(); };
         } else if (type === 'impb') {
             b.textContent = h.input + '  →  ' + h.result;
             b.onclick = () => {
@@ -212,6 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderDirectHistory();
     renderReverseHistory();
     renderComplexHistory();
+    renderFracHistory();
 });
 
 // SUPPORT BOLT HOLE
@@ -283,6 +350,10 @@ function resetHpb() {
     clearInputField('boltLengthInput', calculateSupportHoles);
     clearHistory(KEY_DIRECT, renderDirectHistory);
     clearHistory(KEY_REVERSE, renderReverseHistory);
+}
+function resetFrac() {
+    clearInputField('fracInput', calculateFrac);
+    clearHistory(KEY_FRAC, renderFracHistory);
 }
 function resetImpb() {
     clearInputField('complexInput1', calculateComplex);

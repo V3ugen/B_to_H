@@ -559,3 +559,17 @@ body.pulling { will-change: transform; }
     background: #fff5f5;
     white-space: nowrap;
 }
+
+
+/* ---------- Inch Fractions to Millimeters ---------- */
+.frac-btns { display: flex; gap: 8px; }
+.frac-btns button {
+    flex: 1; min-height: 44px; padding: 10px 4px;
+    background: #f8f9fa; color: #495057;
+    border: 1px solid #ced4da; border-radius: 6px;
+    font-size: 1em; font-weight: bold; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.frac-btns button:active { background: #e9ecef; }
+.frac-btns .frac-save { background: #007bff; border-color: #007bff; color: #fff; }
+.frac-btns .frac-save:active { background: #0069d9; }

@@ -19,6 +19,7 @@
         <button type="button" class="tab-button" onclick="switchPage('hpbPage', this)">HPB Housing</button>
         <button type="button" class="tab-button" onclick="switchPage('impbPage', this)">IMPB</button>
         <button type="button" class="tab-button" onclick="switchPage('tablePage', this)">Reference</button>
+        <button type="button" class="tab-button" onclick="switchPage('fracPage', this)">Inch→mm</button>
     </div>
 
     <!-- Вкладка 1: HPB Label (интерактивная этикетка) -->
@@ -165,6 +166,29 @@
                 <div id="complexHistory" class="history-box" style="display: none;"></div>
             </div>
             <button type="button" class="reset-btn" style="margin-top: 15px;" onclick="resetImpb()">Reset all fields</button>
+        </div>
+    </div>
+
+    <!-- Вкладка: Inch Fractions to Millimeters -->
+    <div id="fracPage" class="page-content">
+        <div class="container" style="max-width: 600px;">
+            <div class="section-box">
+                <div class="section-title">Inch Fractions to Millimeters</div>
+                <div class="input-group">
+                    <label for="fracInput">Enter inches (e.g. 11 9/16):</label>
+                    <div class="search-container">
+                        <input type="text" inputmode="decimal" autocomplete="off" id="fracInput" placeholder="11 9/16" oninput="sanitizeAndCalculateFrac(this)" onkeydown="if (event.key === 'Enter') saveFrac()">
+                        <button type="button" aria-label="Clear" class="search-clear-btn" onclick="clearInputField('fracInput', calculateFrac)">×</button>
+                    </div>
+                </div>
+                <div class="frac-btns">
+                    <button type="button" onclick="addFracChar(' ')">Space</button>
+                    <button type="button" onclick="addFracChar('/')">/</button>
+                </div>
+                <div id="fracDisplay" class="result-box color-direct">Waiting for input...</div>
+                <div id="fracHistory" class="history-box" style="display: none;"></div>
+            </div>
+            <button type="button" class="reset-btn" style="margin-top: 15px;" onclick="resetFrac()">Reset all fields</button>
         </div>
     </div>
 
