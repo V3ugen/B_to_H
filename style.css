@@ -6,21 +6,6 @@ body {
     -webkit-text-size-adjust: 100%; 
 }
 
-.nav-tabs { 
-    display: flex; 
-    background-color: #007bff; 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
-    position: sticky; 
-    top: 0; 
-    z-index: 1000; 
-    overflow-x: auto; 
-    -webkit-overflow-scrolling: touch; 
-    scrollbar-width: none; 
-}
-.nav-tabs::-webkit-scrollbar {
-    display: none; 
-}
-
 .tab-button { 
     flex: 1; 
     min-width: max-content; 
