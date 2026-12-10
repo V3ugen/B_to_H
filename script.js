@@ -730,6 +730,12 @@ const BLUEPRINTS = [
         src: 'ups.svg',
         tools: [],
         steps: []
+    },
+    {
+        title: 'MOFE',
+        src: 'MoFe.svg',
+        tools: [],
+        steps: []
     }
 ];
 
