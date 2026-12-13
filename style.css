@@ -637,3 +637,88 @@ body.pulling { will-change: transform; }
     -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
 .bp-tab.active { background: #007bff; border-color: #007bff; color: #fff; }
+
+
+/* ======================================================================
+   Apple Watch / очень узкие экраны (ширина вьюпорта до ~230px)
+   Apple Watch 41/45/49 мм имеют около 176-205 CSS-пикселей по ширине.
+   ====================================================================== */
+@media (max-width: 230px) {
+    html { background-image: none; background-color: #f4f4f9; }
+    body { -webkit-text-size-adjust: 100%; font-size: 14px; }
+
+    /* Шапка и меню */
+    .top-bar { min-height: 44px; }
+    .menu-btn { width: 44px; height: 44px; }
+    .menu-btn svg { width: 22px; height: 22px; }
+    .top-title { font-size: 0.95em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
+    .nav-menu { width: 100vw; border-radius: 0; }
+    .nav-menu .tab-button { padding: 14px 12px; font-size: 1em; }
+
+    /* Контейнеры: убираем лишние отступы и рамки */
+    .page-content { padding: 4px; }
+    .container { padding: 8px; border-radius: 6px; box-shadow: none; }
+    .section-box { padding: 8px; border-width: 1px; }
+    .calculator-grid { gap: 8px; }
+    h2 { font-size: 1.05em; margin-bottom: 8px; }
+    .section-title { font-size: 0.95em; margin-bottom: 8px; padding-bottom: 6px; letter-spacing: 0; }
+    .input-group { margin-bottom: 8px; }
+    .input-group label { font-size: 0.7em; letter-spacing: 0; }
+
+    /* Поля ввода (16px оставляем, чтобы не было авто-зума) */
+    input { padding: 10px 36px 10px 8px; }
+    .search-clear-btn { width: 36px; height: 40px; }
+    .custom-select-wrapper select { padding: 10px 28px 10px 8px; font-size: 14px; }
+    .custom-select-wrapper::after { right: 10px; }
+
+    /* Результаты и история */
+    .result-box { padding: 8px; font-size: 0.95em; margin-top: 8px; }
+    .result-item { margin-bottom: 6px; }
+    .history-item { padding: 8px; min-height: 40px; font-size: 0.9em; }
+    .reset-btn { min-height: 40px; padding: 8px; font-size: 0.9em; }
+    .frac-btns { gap: 4px; }
+    .frac-btns button { min-height: 40px; }
+
+    /* Интерактивная этикетка: всё переносится в столбик */
+    .lbl-legend { gap: 4px; margin-bottom: 8px; }
+    .lbl-legend-item { font-size: 0.7em; padding: 2px 6px; }
+    .lbl-sheet { padding: 8px 6px; gap: 12px; }
+    .lbl-top, .lbl-center { font-size: 1em; }
+    .lbl-middle { flex-wrap: wrap; gap: 8px; font-size: 0.95em; }
+    .lbl-middle .lbl-chip { padding: 6px 8px; font-size: 0.9em; }
+    .lbl-codeline { font-size: 0.95em; gap: 2px; row-gap: 8px; }
+    .lbl-chip { min-height: 40px; padding: 4px 8px; }
+    .lbl-bottom { font-size: 0.7em; }
+    .lbl-info { padding: 8px; }
+    .lbl-info-text { font-size: 0.95em; }
+
+    /* Таблицы: прокрутка по горизонтали, компактные ячейки */
+    #dataTable th, #dataTable td { padding: 6px 4px; font-size: 0.75em; }
+    #dataTable th:first-child, #dataTable td:first-child { min-width: 64px; max-width: 72px; }
+    #dataTable th:not(:first-child), #dataTable td:not(:first-child) { min-width: 44px; }
+    .info-table-small th, .info-table-small td { padding: 6px 4px; font-size: 0.75em; }
+    .bits-list-box { padding: 8px 8px 8px 2px; }
+    .bits-list-box ul { padding-left: 16px; font-size: 0.85em; }
+
+    /* Чертежи */
+    .tp-drawing { padding: 4px; }
+    .tp-drawing svg, .tp-spacer-badge { max-width: 100%; }
+    .tp-spacer-badge { font-size: 0.8em; white-space: normal; }
+
+    /* Blueprints */
+    .bp-tabs { gap: 4px; }
+    .bp-tab { min-height: 40px; padding: 6px 10px; font-size: 0.9em; }
+    .layout-thumb { padding: 4px; }
+    .layout-hint { font-size: 0.75em; }
+    .layout-viewer-bar { padding: 4px 8px; padding-top: calc(4px + env(safe-area-inset-top, 0px)); font-size: 0.9em; }
+    .layout-viewer-bar button { width: 40px; height: 40px; }
+    .layout-viewer-scroll img { height: 70vh; }
+    .egg-overlay { padding: 6px; }
+    .app-version { font-size: 0.7em; }
+}
+
+/* Низкие экраны (альбомная ориентация, Always-On): меньше вертикальных отступов */
+@media (max-width: 230px) and (max-height: 200px) {
+    .top-bar { min-height: 36px; }
+    .menu-btn { height: 36px; }
+}
