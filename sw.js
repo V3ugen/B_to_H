@@ -1,4 +1,4 @@
-const CACHE_NAME = 'impb-calc-v102';
+const CACHE_NAME = 'impb-calc-v103';
 const ASSETS = ['./', 'index.html', 'style.css', 'script.js', 'manifest.json', 'icon.png', 'electrical-layout.svg', 'ups.svg', 'MoFe.svg'];
 // Картинки пасхалки: необязательные, их отсутствие не ломает установку обновления
 const OPTIONAL_ASSETS = [1, 2, 3, 4, 5, 6, 7].map((n) => 'images/egg-' + n + '.webp');
